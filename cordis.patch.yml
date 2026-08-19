@@ -1,0 +1,12 @@
+# dsh-plugin-manager: the installed-plugin manager row.
+#
+# The host half registers the /plugin-manager HTTP routes that list installed
+# plugins (with their descriptions) and uninstall self-installed ones; the
+# browser half registers the "已安装插件" page into the Plugins settings section.
+- insert:
+    - id: plugin-manager
+      name: dsh-plugin-manager
+      config:
+        # Which profile uninstall acts on. Empty means: find the profile whose
+        # dsh.profile.bundles lists this package, else $DSH_HOME/profiles/web.
+        profileDir: ''
